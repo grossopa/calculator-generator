@@ -62,11 +62,13 @@ export default function CalculatorApp() {
       <Container maxWidth="lg" className="main-cont">
         <Typography variant="h4" component="h1" align="center">小学数学计算题生成器</Typography>
         <HeaderView state={state} onSettingsChange={updateSettings} onGenerate={generate} />
-        <QuickBarView onQuick={applyQuickSettings} />
-        <Paper className="question-pager">
-          <QuestionTitleView count={state.count} />
-          <QuestionView questions={state.questions} />
-        </Paper>
+        <div className='question-layout'>
+          <QuickBarView onQuick={applyQuickSettings} />
+          <Paper className="question-pager">
+            <QuestionTitleView count={state.count} />
+            <QuestionView questions={state.questions} />
+          </Paper>
+        </div>
       </Container>
     </ThemeProvider>
   )

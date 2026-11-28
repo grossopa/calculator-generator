@@ -1,7 +1,105 @@
-.quickbar-btn {
-  margin: 2px;
+.quickbar-panel {
+  padding: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
 }
 
-.quickbar-cont {
-  text-align: center;
+.quickbar-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.quickbar-hint {
+  margin: 2px 0 10px;
+  color: #666;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.quickbar-groups {
+  display: flex;
+  flex-direction: column;
+}
+
+.quickbar-group + .quickbar-group {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #eee;
+}
+
+.quickbar-group-title {
+  margin: 0 0 6px;
+  color: #555;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.quickbar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.quickbar-btn {
+  width: 100%;
+  padding: 5px 8px;
+  border: 1px solid #cfd6dd;
+  border-radius: 4px;
+  background: #fff;
+  color: #222;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.35;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.quickbar-btn:hover {
+  border-color: #77b255;
+  background: #f2f7ee;
+}
+
+.quickbar-btn:focus-visible {
+  outline: 2px solid #4a90e2;
+  outline-offset: 1px;
+}
+
+@media screen and (min-width: 1100px) {
+  .quickbar-panel {
+    position: sticky;
+    top: 16px;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+  }
+}
+
+@media screen and (max-width: 1099px) {
+  .quickbar-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px 20px;
+  }
+
+  .quickbar-group + .quickbar-group {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .quickbar-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .quickbar-btn {
+    width: auto;
+  }
 }
