@@ -1,0 +1,47 @@
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.main-cont {
+  margin-top: 20px;
+}
+
+.question-pager {
+  padding: 20px;
+  width: 80%;
+  margin: 0 auto;
+}
+
+@media screen and (max-width: 800px) {
+  .question-pager {
+    width: 100%;
+    padding: 12px;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  .noprint {
+    display: none !important;
+  }
+
+  .question-pager {
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    width: 27cm !important;
+  }
+
+  .question-cont {
+    width: 27cm !important;
+  }
+}
