@@ -7,6 +7,7 @@ export const initialState = {
   count: 50,
   blank: 2,
   brackets: 0,
+  compare: 0,
   questions: []
 }
 
@@ -44,5 +45,6 @@ export const initSettingsFromLocationSearch = search => {
 export const getQueryParamsUrl = params => {
   const { questionType, rangeMin, rangeMax, numberCount, count, blank, brackets } = params
   const numberDigits = params.numberDigits || []
-  return `?questionType=${questionType}&rangeMin=${rangeMin}&rangeMax=${rangeMax}&numberCount=${numberCount}&numberDigits=${numberDigits.join(",")}&count=${count}&blank=${blank}&brackets=${brackets}`
+  const compare = params.compare ?? 0
+  return `?questionType=${questionType}&rangeMin=${rangeMin}&rangeMax=${rangeMax}&numberCount=${numberCount}&numberDigits=${numberDigits.join(",")}&count=${count}&blank=${blank}&brackets=${brackets}&compare=${compare}`
 }

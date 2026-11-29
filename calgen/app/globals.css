@@ -11,6 +11,12 @@ body {
   margin-top: 20px;
 }
 
+.print-mode-switch {
+  display: flex !important;
+  width: fit-content;
+  margin: 14px auto 0;
+}
+
 .question-layout {
   display: flex;
   flex-direction: column;

@@ -30,12 +30,13 @@ function SettingForm({ formLabel, fieldProps, children }) {
 }
 
 function HeaderView({ state, onSettingsChange, onGenerate }) {
-  const { questionType, numberCount, numberDigits, count, blank, brackets } = state
+  const { questionType, numberCount, numberDigits, count, blank, brackets, compare } = state
   let rangeMin = state.rangeMin
   rangeMin = isNaN(rangeMin) ? '' : rangeMin
   let rangeMax = state.rangeMax
   rangeMax = isNaN(rangeMax) ? '' : rangeMax
   const isDivideWithExtra = (Operator.DIVIDE_WITH_EXTRA_VAL & questionType) === Operator.DIVIDE_WITH_EXTRA_VAL
+  const isCompare = compare === 1
 
   const settings = {
     questionType: questionType,
@@ -45,7 +46,8 @@ function HeaderView({ state, onSettingsChange, onGenerate }) {
     numberDigits: numberDigits,
     count: count,
     blank: blank,
-    brackets: brackets
+    brackets: brackets,
+    compare: compare
   }
 
   let numberSettingLabel = (questionType & 0x0100) === 0 ? '数值范围' : '数字位数'
@@ -69,7 +71,13 @@ function HeaderView({ state, onSettingsChange, onGenerate }) {
     <Grid className="noprint" container sx={{ justifyContent: 'center', alignItems: 'flex-start' }}>
       <Grid container size={{ xs: 12, lg: 9 }} spacing={3} sx={{ justifyContent: 'center', alignItems: 'center' }}>
         <SettingForm formLabel="题型" fieldProps={{ size: { xs: 10 } }}>
-          <RadioGroup row sx={{ flexWrap: 'wrap' }} value={questionType} onChange={event => doUpdate({ questionType: parseInt(event.target.value) })}>
+          <RadioGroup row sx={{ flexWrap: 'wrap' }} value={questionType} onChange={event => {
+            const nextQuestionType = parseInt(event.target.value)
+            doUpdate({
+              questionType: nextQuestionType,
+              ...(nextQuestionType === Operator.DIVIDE_WITH_EXTRA_VAL ? { compare: 0 } : {})
+            })
+          }}>
             <FormControlLabel value={Operator.ADD_VAL} control={<Radio color="primary" />} label="仅加法" />
             <FormControlLabel value={Operator.MINUS_VAL} control={<Radio color="primary" />} label="仅减法" />
             <FormControlLabel value={Operator.ADD_VAL | Operator.MINUS_VAL} control={<Radio color="primary" />} label="加法和减法" />
@@ -122,17 +130,27 @@ function HeaderView({ state, onSettingsChange, onGenerate }) {
           </>}
         </SettingForm>
 
-        <SettingForm formLabel="填空位置">
+        {!isDivideWithExtra && !isCompare && <SettingForm formLabel="填空位置">
           <RadioGroup row sx={{ flexWrap: 'wrap' }} value={blank} onChange={event => doUpdate({ blank: parseInt(event.target.value) })}>
             <FormControlLabel value={2} control={<Radio color="primary" />} label="右边" />
             <FormControlLabel value={1} control={<Radio color="primary" />} label="左边" />
             <FormControlLabel value={3} control={<Radio color="primary" />} label="两边" />
           </RadioGroup>
-        </SettingForm>
+        </SettingForm>}
 
         {!isDivideWithExtra && <SettingForm formLabel="包含括号">
           <FormControlLabel control={<Switch color="primary" checked={brackets === 1} onChange={event => doUpdate({ brackets: event.target.checked ? 1 : 0 })} />} />
         </SettingForm>}
+
+        <SettingForm formLabel="比较大小">
+          <FormControlLabel control={<Switch color="primary" checked={isCompare} onChange={event => {
+            const nextCompare = event.target.checked ? 1 : 0
+            doUpdate({
+              compare: nextCompare,
+              ...(nextCompare === 1 && isDivideWithExtra ? { questionType: Operator.DIVIDE_VAL } : {})
+            })
+          }} />} />
+        </SettingForm>
 
         <SettingForm />
       </Grid>
@@ -142,7 +160,7 @@ function HeaderView({ state, onSettingsChange, onGenerate }) {
       </Grid>
 
       <Grid size={{ xs: 12 }} container sx={{ mt: 2, justifyContent: 'center', order: { xs: 2, lg: 3 } }}>
-        <button className="gen-button" onClick={() => onGenerate(questionType, rangeMin, rangeMax, numberCount, numberDigits, count, blank, brackets)}>生成</button>
+        <button className="gen-button" onClick={() => onGenerate(questionType, rangeMin, rangeMax, numberCount, numberDigits, count, blank, brackets, compare)}>生成</button>
       </Grid>
     </Grid>
   )
