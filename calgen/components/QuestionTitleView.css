@@ -6,6 +6,14 @@
   white-space: nowrap;
 }
 
+.question-title-subtitle {
+  margin: 4px 0 0;
+  color: #444;
+  font-size: 0.9em;
+  font-weight: normal;
+  text-align: center;
+}
+
 .question-title-meta {
   display: flex;
   justify-content: center;
