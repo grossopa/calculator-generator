@@ -181,11 +181,21 @@
   }
 
   .question-pager.word-problem-pager {
+    display: flex;
+    flex-direction: column;
     width: 19cm !important;
+    min-height: 27.2cm;
     margin: 0 auto !important;
     padding: 0 !important;
     border: none !important;
     box-shadow: none !important;
+  }
+
+  .word-problem-list {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-between;
   }
 
   .word-problem-item {
