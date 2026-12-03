@@ -15,8 +15,8 @@ describe('word problem catalog', () => {
     const templateIds = new Set()
     wordProblemGrades.forEach(entry => {
       expect(entry.label).toMatch(/年级$/)
-      expect(entry.knowledgePoints.length).toBeGreaterThanOrEqual(2)
-      expect(entry.knowledgePoints.reduce((sum, point) => sum + point.templates.length, 0)).toBe(100)
+      expect(entry.knowledgePoints.length).toBeGreaterThanOrEqual(5)
+      expect(entry.knowledgePoints.reduce((sum, point) => sum + point.templates.length, 0)).toBe(160)
       entry.knowledgePoints.forEach(point => {
         expect(point.label.length).toBeGreaterThan(0)
         expect(point.templates.length).toBeGreaterThanOrEqual(2)
@@ -25,6 +25,22 @@ describe('word problem catalog', () => {
           templateIds.add(template.id)
         })
       })
+    })
+  })
+
+  test('includes the expanded knowledge point types', () => {
+    const expectedTypes = {
+      1: ['人民币购物', '排队问题', '年龄问题', '移多补少'],
+      2: ['万以内加减法', '长度单位换算', '乘加乘减', '时间单位换算'],
+      3: ['时间计算', '单价数量总价', '集合问题', '搭配问题'],
+      4: ['归一与归总', '植树问题', '和差问题', '鸡兔同笼'],
+      5: ['因数和倍数', '长方体和正方体的表面积', '多边形面积', '组合图形面积'],
+      6: ['利息和纳税', '比例尺', '圆柱的表面积', '利润问题'],
+    }
+
+    wordProblemGrades.forEach(entry => {
+      const labels = entry.knowledgePoints.map(point => point.label)
+      expectedTypes[entry.grade].forEach(label => expect(labels).toContain(label))
     })
   })
 

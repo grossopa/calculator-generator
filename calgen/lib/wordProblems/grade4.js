@@ -186,6 +186,194 @@ const areaPatterns = [
   },
 ]
 
+const normalizeContexts = [
+  { item: '铅笔', unit: '支', group: '盒' },
+  { item: '苹果', unit: '个', group: '箱' },
+  { item: '图书', unit: '本', group: '包' },
+  { item: '矿泉水', unit: '瓶', group: '箱' },
+  { item: '糖果', unit: '颗', group: '袋' },
+]
+
+const normalizePatterns = [
+  context => {
+    const perGroup = rand(5, 20)
+    const groups = rand(3, 9)
+    const targetGroups = rand(4, 12)
+    const total = perGroup * groups
+    return problem(
+      `${groups}${context.group}${context.item}有${total}${context.unit}，照这样计算，${targetGroups}${context.group}有多少${context.unit}？`,
+      [total, groups, targetGroups, perGroup * targetGroups]
+    )
+  },
+  context => {
+    const perGroup = rand(5, 20)
+    const groups = rand(3, 9)
+    const targetGroups = rand(4, 12)
+    const total = perGroup * groups
+    const targetTotal = perGroup * targetGroups
+    return problem(
+      `${groups}${context.group}${context.item}有${total}${context.unit}，照这样计算，${targetTotal}${context.unit}可以装多少${context.group}？`,
+      [total, groups, targetTotal, targetGroups]
+    )
+  },
+  context => {
+    const base = rand(2, 5)
+    const firstFactor = rand(2, 4)
+    let secondFactor = rand(3, 5)
+    if (secondFactor === firstFactor) {
+      secondFactor += 1
+    }
+    const repeat = rand(2, 4)
+    const perFirst = base * firstFactor
+    const perSecond = base * secondFactor
+    const firstGroups = secondFactor * repeat
+    const secondGroups = firstFactor * repeat
+    const total = perFirst * firstGroups
+    return problem(
+      `一批${context.item}共${total}${context.unit}，每${context.group}装${perFirst}${context.unit}，可以装${firstGroups}${context.group}；如果每${context.group}装${perSecond}${context.unit}，可以装多少${context.group}？`,
+      [total, perFirst, firstGroups, perSecond, secondGroups]
+    )
+  },
+]
+
+const plantingContexts = [
+  { path: '小路', circular: '圆形花坛' },
+  { path: '公路', circular: '圆形水池' },
+  { path: '跑道', circular: '圆形草坪' },
+  { path: '河堤', circular: '圆形花园' },
+  { path: '街道', circular: '圆形广场' },
+]
+
+const plantingPatterns = [
+  context => {
+    const spacing = rand(2, 10)
+    const intervals = rand(5, 20)
+    const length = spacing * intervals
+    return problem(
+      `一条${context.path}长${length}米，在它的一边每隔${spacing}米栽一棵树（两端都栽），一共要栽多少棵？`,
+      [length, spacing, intervals + 1]
+    )
+  },
+  context => {
+    const spacing = rand(2, 10)
+    const intervals = rand(5, 20)
+    const length = spacing * intervals
+    return problem(
+      `一条${context.path}长${length}米，在它的一边每隔${spacing}米栽一棵树（两端都不栽），一共要栽多少棵？`,
+      [length, spacing, intervals - 1]
+    )
+  },
+  context => {
+    const spacing = rand(2, 10)
+    const intervals = rand(5, 20)
+    const length = spacing * intervals
+    return problem(
+      `一个${context.circular}的周长是${length}米，沿着四周每隔${spacing}米栽一棵树，一共要栽多少棵？`,
+      [length, spacing, intervals]
+    )
+  },
+]
+
+const sumDiffContexts = [
+  { larger: '甲班', smaller: '乙班', unit: '人' },
+  { larger: '故事书', smaller: '科技书', unit: '本' },
+  { larger: '第一筐', smaller: '第二筐', unit: '千克' },
+  { larger: '小明', smaller: '小红', unit: '张' },
+  { larger: '客车', smaller: '货车', unit: '人' },
+]
+
+const sumDiffPatterns = [
+  context => {
+    const smaller = rand(10, 50)
+    const difference = rand(2, 10)
+    const larger = smaller + difference
+    const sum = larger + smaller
+    return problem(
+      `${context.larger}和${context.smaller}一共有${sum}${context.unit}，${context.larger}比${context.smaller}多${difference}${context.unit}。${context.larger}有多少${context.unit}？`,
+      [sum, difference, larger]
+    )
+  },
+  context => {
+    const smaller = rand(10, 50)
+    const difference = rand(2, 10)
+    const larger = smaller + difference
+    const sum = larger + smaller
+    return problem(
+      `${context.larger}和${context.smaller}一共有${sum}${context.unit}，${context.larger}比${context.smaller}多${difference}${context.unit}。${context.smaller}有多少${context.unit}？`,
+      [sum, difference, smaller]
+    )
+  },
+  context => {
+    const smaller = rand(10, 50)
+    const difference = rand(2, 10)
+    const larger = smaller + difference
+    const sum = larger + smaller
+    return problem(
+      `${context.larger}和${context.smaller}一共有${sum}${context.unit}，${context.larger}比${context.smaller}多${difference}${context.unit}。它们各有多少${context.unit}？`,
+      [sum, difference, larger, smaller]
+    )
+  },
+]
+
+const chickenRabbitContexts = [
+  { first: '鸡', second: '兔', firstLegs: 2, secondLegs: 4, unit: '只', legUnit: '条腿', place: '笼子里' },
+  { first: '鸭', second: '羊', firstLegs: 2, secondLegs: 4, unit: '只', legUnit: '条腿', place: '农场里' },
+  { first: '自行车', second: '三轮车', firstLegs: 2, secondLegs: 3, unit: '辆', legUnit: '个轮子', place: '车棚里' },
+]
+
+const chickenRabbitPatterns = [
+  context => {
+    const heads = rand(8, 20)
+    const secondCount = rand(2, heads - 2)
+    const firstCount = heads - secondCount
+    const legs = firstCount * context.firstLegs + secondCount * context.secondLegs
+    return problem(
+      `${context.place}有${context.first}和${context.second}共${heads}${context.unit}，一共有${legs}${context.legUnit}。${context.second}有多少${context.unit}？`,
+      [heads, legs, secondCount]
+    )
+  },
+  context => {
+    const heads = rand(8, 20)
+    const secondCount = rand(2, heads - 2)
+    const firstCount = heads - secondCount
+    const legs = firstCount * context.firstLegs + secondCount * context.secondLegs
+    return problem(
+      `${context.place}有${context.first}和${context.second}共${heads}${context.unit}，一共有${legs}${context.legUnit}。${context.first}有多少${context.unit}？`,
+      [heads, legs, firstCount]
+    )
+  },
+  context => {
+    const heads = rand(8, 20)
+    const secondCount = rand(2, heads - 2)
+    const firstCount = heads - secondCount
+    const legs = firstCount * context.firstLegs + secondCount * context.secondLegs
+    return problem(
+      `${context.place}有${context.first}和${context.second}共${heads}${context.unit}，一共有${legs}${context.legUnit}。它们各有多少${context.unit}？`,
+      [heads, legs, firstCount, secondCount]
+    )
+  },
+  context => {
+    const heads = rand(8, 20)
+    const secondCount = rand(2, heads - 2)
+    const firstCount = heads - secondCount
+    const legs = firstCount * context.firstLegs + secondCount * context.secondLegs
+    return problem(
+      `${context.place}有${context.first}和${context.second}共${heads}${context.unit}，其中${context.second}有${secondCount}${context.unit}。一共有多少${context.legUnit}？`,
+      [heads, secondCount, legs]
+    )
+  },
+  context => {
+    const heads = rand(8, 20)
+    const secondCount = rand(2, heads - 2)
+    const firstCount = heads - secondCount
+    const legs = firstCount * context.firstLegs + secondCount * context.secondLegs
+    return problem(
+      `${context.place}有${context.first}和${context.second}，一共有${legs}${context.legUnit}，其中${context.first}有${firstCount}${context.unit}。${context.second}有多少${context.unit}？`,
+      [legs, firstCount, secondCount]
+    )
+  },
+]
+
 const grade4 = {
   grade: 4,
   label: '四年级',
@@ -214,6 +402,26 @@ const grade4 = {
       id: 'g4-area',
       label: '长方形和正方形的面积',
       templates: expandTemplates('g4-area', areaContexts, areaPatterns),
+    },
+    {
+      id: 'g4-normalize',
+      label: '归一与归总',
+      templates: expandTemplates('g4-normalize', normalizeContexts, normalizePatterns),
+    },
+    {
+      id: 'g4-planting',
+      label: '植树问题',
+      templates: expandTemplates('g4-planting', plantingContexts, plantingPatterns),
+    },
+    {
+      id: 'g4-sum-diff',
+      label: '和差问题',
+      templates: expandTemplates('g4-sum-diff', sumDiffContexts, sumDiffPatterns),
+    },
+    {
+      id: 'g4-chicken-rabbit',
+      label: '鸡兔同笼',
+      templates: expandTemplates('g4-chicken-rabbit', chickenRabbitContexts, chickenRabbitPatterns),
     },
   ],
 }

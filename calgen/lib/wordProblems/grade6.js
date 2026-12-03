@@ -425,6 +425,182 @@ const cylinderPatterns = [
   },
 ]
 
+const interestTemplates = ['王阿姨', '李叔叔', '张爷爷'].flatMap(name => [
+  () => {
+    const principal = rand(2, 10) * 1000
+    const years = rand(1, 5)
+    const rate = pick([2, 3, 4, 5])
+    const interest = (principal * rate * years) / 100
+    return problem(
+      `${name}把${principal}元存入银行，定期${years}年，年利率${rate}%。到期时可得利息多少元？`,
+      [principal, years, rate, interest]
+    )
+  },
+  () => {
+    const principal = rand(2, 10) * 1000
+    const years = rand(1, 5)
+    const rate = pick([2, 3, 4, 5])
+    const interest = (principal * rate * years) / 100
+    return problem(
+      `${name}把${principal}元存入银行，定期${years}年，年利率${rate}%。到期时一共可以取回多少元？`,
+      [principal, years, rate, principal + interest]
+    )
+  },
+  () => {
+    const principal = rand(2, 10) * 1000
+    const years = rand(1, 5)
+    const rate = pick([2, 3, 4, 5])
+    const interest = (principal * rate * years) / 100
+    return problem(
+      `${name}把一笔钱存入银行，定期${years}年，年利率${rate}%。到期时得到利息${interest}元。这笔钱的本金是多少元？`,
+      [years, rate, interest, principal]
+    )
+  },
+])
+
+const taxTemplates = ['一家商店', '一家饭店', '一家书店'].flatMap(business => [
+  () => {
+    const revenue = rand(20, 100) * 1000
+    const rate = pick([3, 4, 5])
+    const tax = (revenue * rate) / 100
+    return problem(
+      `${business}某月的营业额是${revenue}元，按营业额的${rate}%缴纳营业税，应缴税多少元？`,
+      [revenue, rate, tax]
+    )
+  },
+  () => {
+    const revenue = rand(20, 100) * 1000
+    const rate = pick([3, 4, 5])
+    const tax = (revenue * rate) / 100
+    return problem(
+      `${business}某月的营业额是${revenue}元，按${rate}%缴纳营业税后，还剩多少元？`,
+      [revenue, rate, revenue - tax]
+    )
+  },
+])
+
+const businessTemplates = [...interestTemplates, ...taxTemplates]
+
+const scaleContexts = [
+  { mapName: '地图' },
+  { mapName: '城市交通图' },
+  { mapName: '景区导览图' },
+  { mapName: '区域规划图' },
+  { mapName: '公路路线图' },
+]
+
+const scalePatterns = [
+  context => {
+    const denominator = pick([100000, 200000, 500000, 1000000])
+    const mapDistance = rand(2, 8)
+    const actualDistance = (mapDistance * denominator) / 100000
+    return problem(
+      `一幅${context.mapName}的比例尺是1:${denominator}，图上两地相距${mapDistance}厘米。实际距离是多少千米？`,
+      [mapDistance, denominator, actualDistance]
+    )
+  },
+  context => {
+    const denominator = pick([100000, 200000, 500000, 1000000])
+    const factor = denominator / 100000
+    const actualDistance = factor * rand(2, 8)
+    const mapDistance = actualDistance / factor
+    return problem(
+      `两地实际相距${actualDistance}千米，一幅${context.mapName}的比例尺是1:${denominator}。图上距离是多少厘米？`,
+      [actualDistance, denominator, mapDistance]
+    )
+  },
+  context => {
+    const denominator = pick([100000, 200000, 500000, 1000000])
+    const mapDistance = rand(2, 8)
+    const actualDistance = (mapDistance * denominator) / 100000
+    return problem(
+      `在${context.mapName}上，量得两地的图上距离是${mapDistance}厘米，实际距离是${actualDistance}千米。这幅${context.mapName}的比例尺是多少？`,
+      [mapDistance, actualDistance, denominator]
+    )
+  },
+]
+
+const cylinderSurfaceContexts = [
+  { object: '罐头盒', unit: '厘米' },
+  { object: '茶叶罐', unit: '厘米' },
+  { object: '礼品盒', unit: '分米' },
+  { object: '木料', unit: '分米' },
+  { object: '包装罐', unit: '厘米' },
+]
+
+const cylinderSurfacePatterns = [
+  context => {
+    const radius = rand(1, 6)
+    const height = rand(5, 15)
+    const surface = round2(2 * 3.14 * radius * (radius + height))
+    return problem(
+      `一个圆柱形${context.object}的底面半径是${radius}${context.unit}，高${height}${context.unit}。它的表面积是多少平方${context.unit}？（π取3.14）`,
+      [radius, height, surface]
+    )
+  },
+  context => {
+    const radius = rand(1, 6)
+    const diameter = radius * 2
+    const height = rand(5, 15)
+    const surface = round2(2 * 3.14 * radius * (radius + height))
+    return problem(
+      `一个圆柱形${context.object}的底面直径是${diameter}${context.unit}，高${height}${context.unit}。它的表面积是多少平方${context.unit}？（π取3.14）`,
+      [diameter, radius, height, surface]
+    )
+  },
+  context => {
+    const radius = rand(1, 6)
+    const circumference = round2(2 * 3.14 * radius)
+    const height = rand(5, 15)
+    const surface = round2(2 * 3.14 * radius * radius + circumference * height)
+    return problem(
+      `一个圆柱形${context.object}的底面周长是${fmt(circumference)}${context.unit}，高${height}${context.unit}。它的表面积是多少平方${context.unit}？（π取3.14）`,
+      [circumference, height, surface]
+    )
+  },
+]
+
+const profitContexts = [
+  { item: '衣服', measure: '件' },
+  { item: '书包', measure: '个' },
+  { item: '玩具', measure: '个' },
+  { item: '鞋子', measure: '双' },
+  { item: '台灯', measure: '盏' },
+]
+
+const profitPatterns = [
+  context => {
+    const cost = rand(2, 20) * 20
+    const rate = pick([20, 25, 50])
+    const profit = (cost * rate) / 100
+    const selling = cost + profit
+    return problem(
+      `一${context.measure}${context.item}的进价是${cost}元，售价是${selling}元。它的利润是多少元？`,
+      [cost, selling, profit]
+    )
+  },
+  context => {
+    const cost = rand(2, 20) * 20
+    const rate = pick([20, 25, 50])
+    const profit = (cost * rate) / 100
+    const selling = cost + profit
+    return problem(
+      `一${context.measure}${context.item}的进价是${cost}元，按${rate}%的利润率定价，售价是多少元？`,
+      [cost, rate, selling]
+    )
+  },
+  context => {
+    const cost = rand(2, 20) * 20
+    const rate = pick([20, 25, 50])
+    const profit = (cost * rate) / 100
+    const selling = cost + profit
+    return problem(
+      `一${context.measure}${context.item}的售价是${selling}元，利润率是${rate}%。它的进价是多少元？`,
+      [selling, rate, cost]
+    )
+  },
+]
+
 const grade6 = {
   grade: 6,
   label: '六年级',
@@ -454,6 +630,26 @@ const grade6 = {
       id: 'g6-cylinder',
       label: '圆柱的体积',
       templates: expandTemplates('g6-cylinder', cylinderContexts, cylinderPatterns),
+    },
+    {
+      id: 'g6-business',
+      label: '利息和纳税',
+      templates: makeTemplates('g6-business', businessTemplates),
+    },
+    {
+      id: 'g6-scale',
+      label: '比例尺',
+      templates: expandTemplates('g6-scale', scaleContexts, scalePatterns),
+    },
+    {
+      id: 'g6-cylinder-surface',
+      label: '圆柱的表面积',
+      templates: expandTemplates('g6-cylinder-surface', cylinderSurfaceContexts, cylinderSurfacePatterns),
+    },
+    {
+      id: 'g6-profit',
+      label: '利润问题',
+      templates: expandTemplates('g6-profit', profitContexts, profitPatterns),
     },
   ],
 }

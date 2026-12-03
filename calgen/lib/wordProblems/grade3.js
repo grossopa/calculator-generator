@@ -1,4 +1,4 @@
-import { expandTemplates, fmtTenths, problem, rand } from './helpers.js'
+import { expandTemplates, fmtTenths, person, problem, rand } from './helpers.js'
 import { divisionPatterns, multiplicationPatterns } from './operations.js'
 
 const multiplyOneContexts = [
@@ -125,6 +125,166 @@ const perimeterPatterns = [
   },
 ]
 
+const timeLabel = (hour, minute) => `${hour}:${String(minute).padStart(2, '0')}`
+
+const randomStart = () => {
+  const hour = rand(8, 15)
+  const minute = rand(0, 5) * 10
+  return { hour, minute, total: hour * 60 + minute }
+}
+
+const timeContexts = [
+  { activity: '读书', place: '图书馆' },
+  { activity: '做作业', place: '教室' },
+  { activity: '画画', place: '美术室' },
+  { activity: '练字', place: '书法室' },
+  { activity: '看书', place: '阅览室' },
+]
+
+const timePatterns = [
+  context => {
+    const { hour, minute, total } = randomStart()
+    const duration = rand(2, 9) * 10
+    const end = total + duration
+    return problem(
+      `${person()}${timeLabel(hour, minute)}开始${context.activity}，${duration}分钟后结束。结束时是几时几分？`,
+      [total, duration, end]
+    )
+  },
+  context => {
+    const { hour, minute, total } = randomStart()
+    const duration = rand(3, 9) * 10
+    const end = total + duration
+    return problem(
+      `${person()}从${timeLabel(hour, minute)}开始${context.activity}，到${timeLabel(Math.floor(end / 60), end % 60)}结束。一共经过多少分钟？`,
+      [total, end, duration]
+    )
+  },
+  context => {
+    const { hour, minute, total } = randomStart()
+    const early = rand(5, 20)
+    const planned = total - early
+    return problem(
+      `${person()}${timeLabel(hour, minute)}到达${context.place}，比原计划早了${early}分钟。原计划几时几分到达？`,
+      [total, early, planned]
+    )
+  },
+]
+
+const priceContexts = [
+  { item: '铅笔', unit: '支', group: '盒' },
+  { item: '练习本', unit: '本', group: '包' },
+  { item: '苹果', unit: '个', group: '箱' },
+  { item: '牛奶', unit: '瓶', group: '箱' },
+  { item: '面包', unit: '个', group: '袋' },
+]
+
+const pricePatterns = [
+  context => {
+    const price = rand(12, 98)
+    const quantity = rand(2, 9)
+    return problem(
+      `每${context.group}${context.item}${price}元，买${quantity}${context.group}一共需要多少元？`,
+      [price, quantity, price * quantity]
+    )
+  },
+  context => {
+    const price = rand(12, 60)
+    const quantity = rand(2, 9)
+    const total = price * quantity
+    return problem(
+      `买${quantity}${context.group}${context.item}一共花了${total}元，每${context.group}多少元？`,
+      [total, quantity, price]
+    )
+  },
+  context => {
+    const price = rand(12, 30)
+    const quantity = rand(2, 6)
+    const remainder = rand(0, price - 1)
+    const money = price * quantity + remainder
+    return problem(
+      `有${money}元，每${context.group}${context.item}${price}元，最多可以买多少${context.group}？还剩多少元？`,
+      [money, price, quantity, remainder]
+    )
+  },
+]
+
+const overlapContexts = [
+  { first: '语文小组', second: '数学小组', bothLabel: '两个小组都参加', unionLabel: '参加这两个小组' },
+  { first: '合唱队', second: '舞蹈队', bothLabel: '两个队都参加', unionLabel: '参加这两个队' },
+  { first: '足球队', second: '篮球队', bothLabel: '两个队都参加', unionLabel: '参加这两个队' },
+  { first: '美术小组', second: '书法小组', bothLabel: '两个小组都参加', unionLabel: '参加这两个小组' },
+  { first: '科技小组', second: '阅读小组', bothLabel: '两个小组都参加', unionLabel: '参加这两个小组' },
+]
+
+const overlapPatterns = [
+  context => {
+    const firstCount = rand(6, 20)
+    const secondCount = rand(6, 20)
+    const bothCount = rand(1, Math.min(firstCount, secondCount) - 1)
+    const total = firstCount + secondCount - bothCount
+    return problem(
+      `${context.first}有${firstCount}人，${context.second}有${secondCount}人，${context.bothLabel}的有${bothCount}人。${context.unionLabel}的一共有多少人？`,
+      [firstCount, secondCount, bothCount, total]
+    )
+  },
+  context => {
+    const firstCount = rand(6, 20)
+    const secondCount = rand(6, 20)
+    const bothCount = rand(1, Math.min(firstCount, secondCount) - 1)
+    const total = firstCount + secondCount - bothCount
+    return problem(
+      `${context.unionLabel}的一共有${total}人，其中${context.first}有${firstCount}人，${context.bothLabel}的有${bothCount}人。${context.second}有多少人？`,
+      [total, firstCount, bothCount, secondCount]
+    )
+  },
+  context => {
+    const firstCount = rand(6, 20)
+    const secondCount = rand(6, 20)
+    const bothCount = rand(1, Math.min(firstCount, secondCount) - 1)
+    return problem(
+      `${context.first}有${firstCount}人，${context.bothLabel}的有${bothCount}人。只参加${context.first}的有多少人？`,
+      [firstCount, bothCount, firstCount - bothCount]
+    )
+  },
+]
+
+const pairingContexts = [
+  { first: '上衣', unitA: '件', second: '裤子', unitB: '条' },
+  { first: '饮料', unitA: '种', second: '点心', unitB: '种' },
+  { first: '主食', unitA: '种', second: '饮品', unitB: '种' },
+  { first: '数字卡片', unitA: '张', second: '字母卡片', unitB: '张' },
+  { first: '玩具车', unitA: '辆', second: '玩偶', unitB: '个' },
+]
+
+const pairingPatterns = [
+  context => {
+    const firstCount = rand(2, 6)
+    const secondCount = rand(2, 6)
+    return problem(
+      `${firstCount}${context.unitA}${context.first}和${secondCount}${context.unitB}${context.second}，各选一种，一共有多少种搭配？`,
+      [firstCount, secondCount, firstCount * secondCount]
+    )
+  },
+  context => {
+    const firstCount = rand(2, 6)
+    const secondCount = rand(2, 6)
+    return problem(
+      `${firstCount}${context.unitA}${context.first}，${secondCount}${context.unitB}${context.second}。如果每${context.unitA}${context.first}都要和每${context.unitB}${context.second}搭配一次，一共要搭配多少次？`,
+      [firstCount, secondCount, firstCount * secondCount]
+    )
+  },
+  context => {
+    const firstCount = rand(2, 6)
+    const secondCount = rand(2, 6)
+    const total = firstCount * secondCount
+    return problem(
+      `${firstCount}${context.unitA}${context.first}和若干${context.unitB}${context.second}一共可以搭配出${total}种，${context.second}有多少${context.unitB}？`,
+      [firstCount, total, secondCount]
+    )
+  },
+]
+
 const grade3 = {
   grade: 3,
   label: '三年级',
@@ -153,6 +313,26 @@ const grade3 = {
       id: 'g3-perimeter',
       label: '长方形和正方形的周长',
       templates: expandTemplates('g3-perimeter', perimeterContexts, perimeterPatterns),
+    },
+    {
+      id: 'g3-time',
+      label: '时间计算',
+      templates: expandTemplates('g3-time', timeContexts, timePatterns),
+    },
+    {
+      id: 'g3-price',
+      label: '单价数量总价',
+      templates: expandTemplates('g3-price', priceContexts, pricePatterns),
+    },
+    {
+      id: 'g3-overlap',
+      label: '集合问题',
+      templates: expandTemplates('g3-overlap', overlapContexts, overlapPatterns),
+    },
+    {
+      id: 'g3-pairing',
+      label: '搭配问题',
+      templates: expandTemplates('g3-pairing', pairingContexts, pairingPatterns),
     },
   ],
 }

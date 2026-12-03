@@ -136,6 +136,144 @@ const timesPatterns = [
   },
 ]
 
+const thousandContexts = [
+  { place: '图书馆', item: '图书', unit: '本', addVerb: '又买来', removeVerb: '借出' },
+  { place: '仓库', item: '货物', unit: '箱', addVerb: '又运来', removeVerb: '运走' },
+  { place: '果园', item: '苹果', unit: '个', addVerb: '又摘了', removeVerb: '运走' },
+  { place: '停车场', item: '汽车', unit: '辆', addVerb: '又开来', removeVerb: '开走' },
+  { place: '学校', item: '练习本', unit: '本', addVerb: '又买来', removeVerb: '发给同学' },
+]
+
+const thousandPatterns = [
+  context => {
+    const start = rand(1200, 6000)
+    const added = rand(100, 9999 - start)
+    return problem(
+      `${context.place}原有${start}${context.unit}${context.item}，${context.addVerb}${added}${context.unit}。现在有多少${context.unit}${context.item}？`,
+      [start, added, start + added]
+    )
+  },
+  context => {
+    const start = rand(2500, 9000)
+    const removed = rand(150, start - 500)
+    return problem(
+      `${context.place}原有${start}${context.unit}${context.item}，${context.removeVerb}${removed}${context.unit}。还剩多少${context.unit}${context.item}？`,
+      [start, removed, start - removed]
+    )
+  },
+  context => {
+    const start = rand(1800, 5000)
+    const added = rand(100, 2000)
+    const removed = rand(100, Math.min(2500, start + added - 500))
+    return problem(
+      `${context.place}原有${start}${context.unit}${context.item}，${context.addVerb}${added}${context.unit}，${context.removeVerb}${removed}${context.unit}。现在有多少${context.unit}${context.item}？`,
+      [start, added, removed, start + added - removed]
+    )
+  },
+]
+
+const lengthContexts = [
+  { measure: '根', item: '绳子' },
+  { measure: '条', item: '彩带' },
+  { measure: '根', item: '跳绳' },
+  { measure: '块', item: '布料' },
+  { measure: '根', item: '铁丝' },
+]
+
+const lengthPatterns = [
+  context => {
+    const meters = rand(2, 9)
+    const cut = rand(20, 80)
+    return problem(
+      `一${context.measure}${context.item}长${meters}米，剪下${cut}厘米，还剩多少厘米？`,
+      [meters * 100, cut, meters * 100 - cut]
+    )
+  },
+  context => {
+    const meters = rand(1, 8)
+    const centimeters = rand(10, 90)
+    return problem(
+      `一${context.measure}${context.item}长${meters}米${centimeters}厘米，也就是多少厘米？`,
+      [meters, centimeters, meters * 100 + centimeters]
+    )
+  },
+  context => {
+    const meters = rand(2, 9)
+    const centimeters = rand(20, 90)
+    return problem(
+      `一${context.measure}${context.item}长${meters}米，另一${context.measure}长${centimeters}厘米。它们相差多少厘米？`,
+      [meters * 100, centimeters, Math.abs(meters * 100 - centimeters)]
+    )
+  },
+]
+
+const twoStepPatterns = [
+  context => {
+    const perGroup = rand(...context.perRange)
+    const groups = rand(...context.groupRange)
+    const total = perGroup * groups
+    const used = rand(1, total - 1)
+    return problem(
+      `${groups}${context.group}${context.item}，每${context.group}${perGroup}${context.unit}，用去${used}${context.unit}，还剩多少${context.unit}？`,
+      [perGroup, groups, used, total - used]
+    )
+  },
+  context => {
+    const perGroup = rand(...context.perRange)
+    const groups = rand(...context.groupRange)
+    const total = perGroup * groups
+    const added = rand(1, 20)
+    return problem(
+      `${groups}${context.group}${context.item}，每${context.group}${perGroup}${context.unit}，又拿来${added}${context.unit}，现在有多少${context.unit}？`,
+      [perGroup, groups, added, total + added]
+    )
+  },
+  context => {
+    const perGroup = rand(...context.perRange)
+    const groups = rand(...context.groupRange)
+    const remainder = rand(0, perGroup - 1)
+    const total = perGroup * groups + remainder
+    return problem(
+      `有${total}${context.unit}${context.item}，每${perGroup}${context.unit}装一${context.group}，装了${groups}${context.group}，还剩多少${context.unit}？`,
+      [total, perGroup, groups, remainder]
+    )
+  },
+]
+
+const timeUnitContexts = [
+  { activity: '读书' },
+  { activity: '跑步' },
+  { activity: '画画' },
+  { activity: '练字' },
+  { activity: '跳绳' },
+]
+
+const timeUnitPatterns = [
+  context => {
+    const hours = rand(1, 2)
+    const minutes = rand(1, 5) * 10
+    return problem(
+      `${person()}${context.activity}用了${hours}小时${minutes}分钟，一共多少分钟？`,
+      [hours, minutes, hours * 60 + minutes]
+    )
+  },
+  context => {
+    const minutes = rand(2, 9)
+    return problem(
+      `${person()}${context.activity}用了${minutes}分钟，合多少秒？`,
+      [minutes, minutes * 60]
+    )
+  },
+  context => {
+    const minutes = rand(1, 5)
+    const seconds = rand(1, 5) * 10
+    return problem(
+      `${person()}${context.activity}用了${minutes}分${seconds}秒，合多少秒？`,
+      [minutes, seconds, minutes * 60 + seconds]
+    )
+  },
+]
+
 const grade2 = {
   grade: 2,
   label: '二年级',
@@ -159,6 +297,26 @@ const grade2 = {
       id: 'g2-times',
       label: '倍的认识',
       templates: expandTemplates('g2-times', timesContexts, timesPatterns),
+    },
+    {
+      id: 'g2-thousand',
+      label: '万以内加减法',
+      templates: expandTemplates('g2-thousand', thousandContexts, thousandPatterns),
+    },
+    {
+      id: 'g2-length',
+      label: '长度单位换算',
+      templates: expandTemplates('g2-length', lengthContexts, lengthPatterns),
+    },
+    {
+      id: 'g2-two-step',
+      label: '乘加乘减',
+      templates: expandTemplates('g2-two-step', multiplyContexts, twoStepPatterns),
+    },
+    {
+      id: 'g2-time-unit',
+      label: '时间单位换算',
+      templates: expandTemplates('g2-time-unit', timeUnitContexts, timeUnitPatterns),
     },
   ],
 }
