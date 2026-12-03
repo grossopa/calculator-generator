@@ -116,6 +116,7 @@
   font-size: 13px;
 }
 
+.multi-page-pages input,
 .multi-page-count input {
   width: 4.5em;
   padding: 6px;
@@ -179,6 +180,7 @@
     flex-basis: 100%;
   }
 
+  .multi-page-pages,
   .multi-page-count {
     margin-left: 0;
   }
