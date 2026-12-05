@@ -1,6 +1,9 @@
 {
-    "compilerOptions": {
-    "baseUrl": "src"
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./*"]
+    }
   },
-  "include": ["src"]
+  "include": ["app", "components", "lib", "tests", "*.mjs"]
 }

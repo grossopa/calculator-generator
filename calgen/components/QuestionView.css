@@ -1,0 +1,55 @@
+.question-cont {
+  text-align: center;
+  margin: 0 auto;
+  border: 1px black solid;
+}
+
+.question-table {
+  width: 100%;
+  padding: 0.5cm;
+  font-size: clamp(18px, 2.3vw, 0.8cm);
+  font-family: serif;
+}
+
+.question-table-td {
+  white-space: nowrap;
+}
+
+.question-table-tr {
+  height: 1.8cm;
+}
+
+@media screen and (max-width: 800px) {
+  .question-cont {
+    overflow-x: auto;
+  }
+
+  .question-table,
+  .question-table tbody,
+  .question-table-tr {
+    display: block;
+    width: 100%;
+  }
+
+  .question-table {
+    width: max-content;
+    min-width: 100%;
+    font-size: 20px;
+  }
+
+  .question-table-tr {
+    height: auto;
+  }
+
+  .question-table-td {
+    display: block;
+    height: 1.5cm;
+    line-height: 1.5cm;
+  }
+}
+
+@media print {
+  .question-table {
+    font-size: 0.8cm;
+  }
+}

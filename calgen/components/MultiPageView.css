@@ -1,0 +1,216 @@
+.multi-page-builder {
+  margin: 8px 0 0;
+  padding: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.multi-page-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+
+.multi-page-heading h2 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.multi-page-heading p {
+  margin: 4px 0 0;
+  color: #666;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.multi-page-actions,
+.multi-page-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.multi-page-btn,
+.multi-page-remove,
+.multi-page-print {
+  padding: 6px 14px;
+  border: 1px solid #cfd6dd;
+  border-radius: 4px;
+  background: #fff;
+  color: #222;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.multi-page-btn:hover,
+.multi-page-remove:hover:not(:disabled),
+.multi-page-print:hover {
+  border-color: #77b255;
+  background: #f2f7ee;
+}
+
+.multi-page-remove:disabled {
+  color: #aaa;
+  cursor: not-allowed;
+}
+
+.multi-page-generate {
+  width: auto;
+  padding: 6px 18px;
+}
+
+.multi-page-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.multi-page-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 8px 0;
+  border-top: 1px solid #eee;
+}
+
+.multi-page-index {
+  width: 4.5em;
+  flex: 0 0 auto;
+  color: #555;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.multi-page-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #555;
+  font-size: 13px;
+}
+
+.multi-page-type {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.multi-page-type select {
+  flex: 1;
+  min-width: 180px;
+  padding: 6px 8px;
+  border: 1px solid #cfd6dd;
+  border-radius: 4px;
+  background: #fff;
+  color: #222;
+  font: inherit;
+  font-size: 13px;
+}
+
+.multi-page-pages input,
+.multi-page-count input {
+  width: 4.5em;
+  padding: 6px;
+  border: 1px solid #cfd6dd;
+  border-radius: 4px;
+  color: #222;
+  font: inherit;
+  font-size: 13px;
+  text-align: right;
+}
+
+.multi-page-remove {
+  margin-left: auto;
+}
+
+.multi-page-footer {
+  justify-content: space-between;
+  margin-top: 12px;
+  color: #666;
+  font-size: 12px;
+}
+
+.multi-page-empty {
+  margin: 24px 0;
+  color: #666;
+  text-align: center;
+  font-size: 14px;
+}
+
+.multi-page-output {
+  margin-top: 24px;
+}
+
+.multi-page-sheet + .multi-page-sheet {
+  margin-top: 24px;
+}
+
+.multi-page-sheet .question-pager {
+  width: 100%;
+  margin: 0;
+  min-width: 0;
+}
+
+.multi-page-sheet-label {
+  margin-bottom: 6px;
+  color: #666;
+  font-size: 13px;
+  text-align: center;
+}
+
+@media screen and (max-width: 800px) {
+  .multi-page-builder {
+    padding: 12px;
+  }
+
+  .multi-page-actions {
+    width: 100%;
+  }
+
+  .multi-page-type {
+    flex-basis: 100%;
+  }
+
+  .multi-page-pages,
+  .multi-page-count {
+    margin-left: 0;
+  }
+
+  .multi-page-remove {
+    margin-left: auto;
+  }
+}
+
+@media print {
+  .multi-page-output {
+    margin-top: 0;
+  }
+
+  .multi-page-sheet {
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .multi-page-sheet:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .multi-page-sheet + .multi-page-sheet {
+    margin-top: 0;
+  }
+
+  .multi-page-sheet .question-pager {
+    width: 27cm !important;
+    margin: 0 auto !important;
+  }
+}
