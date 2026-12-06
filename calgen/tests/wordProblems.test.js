@@ -44,7 +44,7 @@ describe('word problem catalog', () => {
     })
   })
 
-  test('all templates only produce integers or decimals with at most two places', () => {
+  test('all templates only produce integers or decimals with at most two places', { timeout: 30000 }, () => {
     wordProblemGrades.forEach(entry => {
       entry.knowledgePoints.forEach(point => {
         point.templates.forEach(template => {

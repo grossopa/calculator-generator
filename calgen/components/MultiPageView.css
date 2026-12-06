@@ -36,6 +36,45 @@
   gap: 10px;
 }
 
+.multi-page-random {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px dashed #cfd6dd;
+  border-radius: 6px;
+  background: #fafcf8;
+}
+
+.multi-page-random select,
+.multi-page-random input {
+  padding: 6px 8px;
+  border: 1px solid #cfd6dd;
+  border-radius: 4px;
+  background: #fff;
+  color: #222;
+  font: inherit;
+  font-size: 13px;
+}
+
+.multi-page-random input {
+  width: 4.5em;
+  text-align: right;
+}
+
+.multi-page-section-title {
+  color: #333;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.multi-page-list-title {
+  display: block;
+  margin-top: 16px;
+}
+
 .multi-page-btn,
 .multi-page-remove,
 .multi-page-print {
@@ -71,7 +110,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-top: 14px;
+  margin-top: 8px;
 }
 
 .multi-page-row {

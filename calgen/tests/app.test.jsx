@@ -88,3 +88,23 @@ test('multi-page mode generates pages with per-type page and question limits', a
   expect(screen.getAllByLabelText(/第\d种题型每页题量/)).toHaveLength(1)
   expect(screen.getByRole('button', { name: '删除' })).toBeDisabled()
 })
+
+test('random multi-page generation creates distinct typed pages for the selected grade', async () => {
+  const user = userEvent.setup()
+  render(<CalculatorApp />)
+
+  await user.click(screen.getByRole('button', { name: '多页打印' }))
+
+  await user.selectOptions(screen.getByLabelText('年级'), '2')
+  fireEvent.change(screen.getByLabelText('随机页数'), { target: { value: '4' } })
+  fireEvent.change(screen.getByLabelText('随机每页题量'), { target: { value: '12' } })
+  await user.click(screen.getByRole('button', { name: '随机生成' }))
+
+  expect(document.querySelectorAll('.multi-page-sheet')).toHaveLength(4)
+  expect(screen.getAllByRole('cell')).toHaveLength(48)
+  expect(screen.getAllByText(/共12题/)).toHaveLength(4)
+  const typeLabels = screen.getAllByText(/^第 \d+ 页 · /).map(node => node.textContent.split('·').pop().trim())
+  expect(typeLabels).toHaveLength(4)
+  expect(new Set(typeLabels).size).toBe(4)
+  expect(screen.getByRole('button', { name: '打印全部（4页 / 48题）' })).toBeInTheDocument()
+})
